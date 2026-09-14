@@ -5,7 +5,7 @@ import { Badge } from '../../components/common/Badge';
 import { RentalApplicationModal } from '../../components/rental/RentalApplicationModal';
 import { useAuth } from '../../hooks/useAuth';
 import { useToast } from '../../hooks/useToast';
-import { formatINR, getPropertyImage } from '../../utils/format';
+import { formatINR, getPropertyImage, DEFAULT_PROPERTY_FALLBACK_IMAGE } from '../../utils/format';
 import { ArrowLeft, Bed, Bath, Home, MapPin, User, Calendar, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export const PropertyDetailPage = () => {
@@ -15,6 +15,7 @@ export const PropertyDetailPage = () => {
   const navigate = useNavigate();
 
   const [property, setProperty] = useState(null);
+  const [detailImgSrc, setDetailImgSrc] = useState('');
   const [loading, setLoading] = useState(true);
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
 
@@ -23,6 +24,7 @@ export const PropertyDetailPage = () => {
       try {
         const data = await propertyService.getPropertyById(id);
         setProperty(data);
+        setDetailImgSrc(data.imageUrl || getPropertyImage(data.id, data.propertyType, data.title));
       } catch (err) {
         addToast(err.message || 'Failed to load property details', 'error');
       } finally {
@@ -77,11 +79,16 @@ export const PropertyDetailPage = () => {
         {/* Real Estate Hero Image Banner */}
         <div className="relative h-72 sm:h-96 w-full overflow-hidden bg-gray-900">
           <img
-            src={getPropertyImage(property.id, property.propertyType)}
+            src={detailImgSrc}
             alt={property.title}
-            className="w-full h-full object-cover brightness-90"
+            onError={() => {
+              if (detailImgSrc !== DEFAULT_PROPERTY_FALLBACK_IMAGE) {
+                setDetailImgSrc(DEFAULT_PROPERTY_FALLBACK_IMAGE);
+              }
+            }}
+            className="w-full h-full object-cover brightness-90 block"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
           
           {/* Top badges */}
           <div className="absolute top-5 left-5 right-5 flex justify-between items-start">

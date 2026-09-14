@@ -1,28 +1,29 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Badge } from '../common/Badge';
-import { formatINR, getPropertyImage } from '../../utils/format';
+import { formatINR, getPropertyImage, DEFAULT_PROPERTY_FALLBACK_IMAGE } from '../../utils/format';
 import { Bed, Bath, Home, MapPin, CheckCircle2, Sparkles } from 'lucide-react';
 
 export const PropertyCard = ({ property, onApply }) => {
   const isAvailable = property.status === 'AVAILABLE';
-  const [imgLoaded, setImgLoaded] = useState(false);
-  const imageUrl = getPropertyImage(property.id, property.propertyType);
+  const initialUrl = property.imageUrl || getPropertyImage(property.id, property.propertyType, property.title);
+  const [currentSrc, setCurrentSrc] = useState(initialUrl);
+
+  const handleImageError = () => {
+    if (currentSrc !== DEFAULT_PROPERTY_FALLBACK_IMAGE) {
+      setCurrentSrc(DEFAULT_PROPERTY_FALLBACK_IMAGE);
+    }
+  };
 
   return (
     <div className="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
       {/* Visual Photography Header */}
-      <div className="relative h-56 w-full overflow-hidden bg-slate-100">
-        {!imgLoaded && (
-          <div className="absolute inset-0 bg-gradient-to-tr from-slate-200 via-slate-100 to-slate-200 animate-pulse" />
-        )}
+      <div className="relative h-56 w-full overflow-hidden bg-slate-800">
         <img
-          src={imageUrl}
+          src={currentSrc}
           alt={property.title}
-          onLoad={() => setImgLoaded(true)}
-          className={`h-full w-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out ${
-            imgLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
+          onError={handleImageError}
+          className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out block"
           loading="lazy"
         />
 
