@@ -6,7 +6,8 @@ import { maintenanceService } from '../../services/maintenanceService';
 import { Badge } from '../../components/common/Badge';
 import { PropertyCreateModal } from '../../components/property/PropertyCreateModal';
 import { useToast } from '../../hooks/useToast';
-import { Building, Users, DollarSign, Wrench, PlusCircle, Check, X, ShieldAlert } from 'lucide-react';
+import { formatINR } from '../../utils/format';
+import { Building, Users, IndianRupee, Wrench, PlusCircle, Check, X, ShieldAlert } from 'lucide-react';
 
 export const OwnerDashboardPage = () => {
   const { addToast } = useToast();
@@ -142,7 +143,7 @@ export const OwnerDashboardPage = () => {
         {[
           { id: 'properties', label: 'My Listings', icon: Building, count: properties.length },
           { id: 'applications', label: 'Incoming Applications', icon: Users, count: applications.filter(a => a.status === 'PENDING').length },
-          { id: 'ledger', label: 'Financial Ledger', icon: DollarSign },
+          { id: 'ledger', label: 'Financial Ledger', icon: IndianRupee },
           { id: 'maintenance', label: 'Maintenance Board', icon: Wrench, count: tickets.filter(t => t.status !== 'CLOSED').length },
         ].map((tab) => {
           const Icon = tab.icon;
@@ -191,14 +192,14 @@ export const OwnerDashboardPage = () => {
                       <div className="p-5">
                         <div className="flex justify-between items-start mb-2">
                           <Badge status={property.status} />
-                          <span className="text-xs font-bold text-gray-900">${Number(property.monthlyRent).toLocaleString()} / mo</span>
+                          <span className="text-xs font-bold text-gray-900">{formatINR(property.monthlyRent)} / mo</span>
                         </div>
                         <h4 className="text-base font-bold text-gray-900 line-clamp-1">{property.title}</h4>
                         <div className="text-xs text-gray-500 mt-1">
                           {property.addressLine1}, {property.city}, {property.state}
                         </div>
                         <div className="text-xs text-gray-600 mt-2">
-                          {property.bedrooms} Bed • {property.bathrooms} Bath • {property.propertyType}
+                          {property.bedrooms} BHK • {property.bathrooms} Bath • {property.propertyType}
                         </div>
                       </div>
 
@@ -294,13 +295,13 @@ export const OwnerDashboardPage = () => {
                     Total Revenue Collected
                   </span>
                   <div className="text-3xl font-extrabold mt-1">
-                    ${Number(ledger.totalRevenueCollected || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                    {formatINR(ledger.totalRevenueCollected || 0)}
                   </div>
                   <div className="text-xs text-emerald-200 mt-1">
                     Direct database aggregation across all active and completed leases
                   </div>
                 </div>
-                <DollarSign className="h-16 w-16 text-emerald-400 opacity-40" />
+                <IndianRupee className="h-16 w-16 text-emerald-400 opacity-40" />
               </div>
 
               {/* Transactions Table */}
@@ -335,7 +336,7 @@ export const OwnerDashboardPage = () => {
                             <td className="px-4 py-3">{p.payer?.firstName} {p.payer?.lastName}</td>
                             <td className="px-4 py-3">{p.paymentType}</td>
                             <td className="px-4 py-3">{p.paymentMethod.replace(/_/g, ' ')}</td>
-                            <td className="px-4 py-3 font-bold text-emerald-700">${Number(p.amount).toLocaleString()}</td>
+                            <td className="px-4 py-3 font-bold text-emerald-700">{formatINR(p.amount)}</td>
                             <td className="px-4 py-3 text-gray-500">{new Date(p.paidAt || p.createdAt).toLocaleString()}</td>
                           </tr>
                         ))}
@@ -414,7 +415,7 @@ export const OwnerDashboardPage = () => {
                             required
                             value={resolutionForm.assignedTo}
                             onChange={(e) => setResolutionForm({ ...resolutionForm, assignedTo: e.target.value })}
-                            placeholder="e.g. Austin Emergency Plumbing"
+                            placeholder="e.g. Madurai Sri Meenakshi Electricals & Plumbing"
                             className="w-full text-xs px-3 py-2 border border-gray-300 rounded-lg outline-none bg-white"
                           />
                         </div>

@@ -40,7 +40,7 @@ public class DataInitializer implements CommandLineRunner {
                     .passwordHash(passwordEncoder.encode("Admin@123456"))
                     .firstName("System")
                     .lastName("Administrator")
-                    .phoneNumber("+1000000000")
+                    .phoneNumber("+91 90000 00000")
                     .role(RoleType.ADMIN)
                     .status(UserStatus.ACTIVE)
                     .build();
@@ -51,13 +51,13 @@ public class DataInitializer implements CommandLineRunner {
 
     private void bootstrapDemoOwnerAndProperties() {
         if (!userRepository.existsByEmail("owner@rental.com")) {
-            log.info("Bootstrapping demo owner and properties");
+            log.info("Bootstrapping verified owner and Madurai residential listings");
             User owner = User.builder()
                     .email("owner@rental.com")
                     .passwordHash(passwordEncoder.encode("Owner@123456"))
-                    .firstName("Sarah")
-                    .lastName("Connor")
-                    .phoneNumber("+1555123456")
+                    .firstName("Ramesh")
+                    .lastName("Sundaram")
+                    .phoneNumber("+91 98401 23456")
                     .role(RoleType.OWNER)
                     .status(UserStatus.ACTIVE)
                     .build();
@@ -65,15 +65,15 @@ public class DataInitializer implements CommandLineRunner {
 
             Property p1 = Property.builder()
                     .owner(savedOwner)
-                    .title("Downtown Luxury High-Rise Apartment")
-                    .description("Spacious 2BHK corner unit with panoramic skyline views and modern amenities.")
-                    .addressLine1("100 Congress Ave")
-                    .addressLine2("Apt 1402")
-                    .city("Austin")
-                    .state("TX")
-                    .postalCode("78701")
-                    .monthlyRent(new BigDecimal("2800.00"))
-                    .securityDeposit(new BigDecimal("2800.00"))
+                    .title("2 BHK Spacious Flat in KK Nagar")
+                    .description("Prime residential locality, east-facing semi-furnished apartment with covered car parking, 24/7 Cauvery & borewell water supply, and lift access.")
+                    .addressLine1("Plot No. 42, 80 Feet Road")
+                    .addressLine2("Opposite Aavin Park, KK Nagar")
+                    .city("Madurai")
+                    .state("Tamil Nadu")
+                    .postalCode("625020")
+                    .monthlyRent(new BigDecimal("16500.00"))
+                    .securityDeposit(new BigDecimal("60000.00"))
                     .bedrooms(2)
                     .bathrooms(2)
                     .propertyType(PropertyType.APARTMENT)
@@ -82,40 +82,59 @@ public class DataInitializer implements CommandLineRunner {
 
             Property p2 = Property.builder()
                     .owner(savedOwner)
-                    .title("Cozy Suburban Family Home")
-                    .description("Beautiful 3-bedroom house with private fenced backyard and 2-car garage.")
-                    .addressLine1("742 Evergreen Terrace")
-                    .city("Austin")
-                    .state("TX")
-                    .postalCode("78704")
-                    .monthlyRent(new BigDecimal("3500.00"))
-                    .securityDeposit(new BigDecimal("3500.00"))
+                    .title("3 BHK Luxury Villa near Anna Nagar")
+                    .description("Independent duplex villa inside a peaceful gated community. Includes modular kitchen, private rooftop terrace, garden area, and power backup.")
+                    .addressLine1("14 Kuruvikaran Salai")
+                    .addressLine2("Near Apollo Hospital, Anna Nagar")
+                    .city("Madurai")
+                    .state("Tamil Nadu")
+                    .postalCode("625020")
+                    .monthlyRent(new BigDecimal("26000.00"))
+                    .securityDeposit(new BigDecimal("100000.00"))
                     .bedrooms(3)
-                    .bathrooms(2)
+                    .bathrooms(3)
+                    .propertyType(PropertyType.VILLA)
+                    .status(PropertyStatus.AVAILABLE)
+                    .build();
+
+            Property p3 = Property.builder()
+                    .owner(savedOwner)
+                    .title("1 BHK Independent House in SS Colony")
+                    .description("Well-ventilated ground floor home suitable for bachelors or small families. Close to bypass road, supermarkets, and bus terminal.")
+                    .addressLine1("7 North Cross Street")
+                    .addressLine2("SS Colony")
+                    .city("Madurai")
+                    .state("Tamil Nadu")
+                    .postalCode("625016")
+                    .monthlyRent(new BigDecimal("9500.00"))
+                    .securityDeposit(new BigDecimal("35000.00"))
+                    .bedrooms(1)
+                    .bathrooms(1)
                     .propertyType(PropertyType.HOUSE)
                     .status(PropertyStatus.AVAILABLE)
                     .build();
 
             propertyRepository.save(p1);
             propertyRepository.save(p2);
-            log.info("Demo properties initialized successfully.");
+            propertyRepository.save(p3);
+            log.info("Madurai demo properties initialized successfully.");
         }
     }
 
     private void bootstrapDemoTenant() {
         if (!userRepository.existsByEmail("tenant@rental.com")) {
-            log.info("Bootstrapping demo tenant: tenant@rental.com");
+            log.info("Bootstrapping tenant user: tenant@rental.com");
             User tenant = User.builder()
                     .email("tenant@rental.com")
                     .passwordHash(passwordEncoder.encode("Tenant@123456"))
-                    .firstName("John")
-                    .lastName("Doe")
-                    .phoneNumber("+1555987654")
+                    .firstName("Karthik")
+                    .lastName("Raja")
+                    .phoneNumber("+91 98840 98765")
                     .role(RoleType.TENANT)
                     .status(UserStatus.ACTIVE)
                     .build();
             userRepository.save(tenant);
-            log.info("Demo tenant initialized successfully.");
+            log.info("Default tenant initialized successfully.");
         }
     }
 }

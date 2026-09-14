@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Modal } from '../common/Modal';
 import { paymentService } from '../../services/paymentService';
 import { useToast } from '../../hooks/useToast';
+import { formatINR } from '../../utils/format';
 import { CreditCard, Landmark, QrCode, Banknote } from 'lucide-react';
 
 export const PaymentModal = ({ isOpen, onClose, agreement, onSuccess }) => {
@@ -10,7 +11,7 @@ export const PaymentModal = ({ isOpen, onClose, agreement, onSuccess }) => {
   const [formData, setFormData] = useState({
     amount: agreement ? agreement.monthlyRent : '',
     paymentType: 'RENT',
-    paymentMethod: 'CREDIT_CARD',
+    paymentMethod: 'UPI',
   });
 
   if (!agreement) return null;
@@ -53,7 +54,7 @@ export const PaymentModal = ({ isOpen, onClose, agreement, onSuccess }) => {
           <div className="font-semibold">Agreement: {agreement.agreementNumber}</div>
           <div>Property: {agreement.property?.title}</div>
           <div className="mt-1 text-emerald-700 font-bold">
-            Agreed Rate: ${Number(agreement.monthlyRent).toLocaleString()} / month
+            Agreed Rate: {formatINR(agreement.monthlyRent)} / month
           </div>
         </div>
 
@@ -72,12 +73,12 @@ export const PaymentModal = ({ isOpen, onClose, agreement, onSuccess }) => {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-gray-700 mb-1">Amount ($) *</label>
+          <label className="block text-xs font-semibold text-gray-700 mb-1">Amount (₹) *</label>
           <input
             type="number"
             name="amount"
-            step="0.01"
-            min="0.01"
+            step="1"
+            min="1"
             required
             value={formData.amount}
             onChange={handleChange}
@@ -89,10 +90,10 @@ export const PaymentModal = ({ isOpen, onClose, agreement, onSuccess }) => {
           <label className="block text-xs font-semibold text-gray-700 mb-1">Payment Method</label>
           <div className="grid grid-cols-2 gap-2">
             {[
-              { id: 'CREDIT_CARD', label: 'Credit Card', icon: CreditCard },
-              { id: 'BANK_TRANSFER', label: 'ACH / Wire', icon: Landmark },
-              { id: 'UPI', label: 'UPI / Instant', icon: QrCode },
-              { id: 'CASH', label: 'Direct Cash', icon: Banknote },
+              { id: 'UPI', label: 'UPI / GPay / PhonePe', icon: QrCode },
+              { id: 'BANK_TRANSFER', label: 'Net Banking / NEFT', icon: Landmark },
+              { id: 'CREDIT_CARD', label: 'Debit / Credit Card', icon: CreditCard },
+              { id: 'CASH', label: 'Direct Cash Receipt', icon: Banknote },
             ].map((method) => {
               const Icon = method.icon;
               const isSelected = formData.paymentMethod === method.id;
@@ -128,7 +129,7 @@ export const PaymentModal = ({ isOpen, onClose, agreement, onSuccess }) => {
             disabled={submitting}
             className="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors shadow-sm disabled:opacity-50"
           >
-            {submitting ? 'Processing...' : `Pay $${Number(formData.amount || 0).toLocaleString()}`}
+            {submitting ? 'Processing...' : `Pay ${formatINR(formData.amount || 0)}`}
           </button>
         </div>
       </form>

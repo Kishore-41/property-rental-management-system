@@ -4,7 +4,8 @@ import { rentalService } from '../../services/rentalService';
 import { paymentService } from '../../services/paymentService';
 import { maintenanceService } from '../../services/maintenanceService';
 import { Badge } from '../../components/common/Badge';
-import { ShieldCheck, Building, Key, DollarSign, Wrench } from 'lucide-react';
+import { formatINR } from '../../utils/format';
+import { ShieldCheck, Building, Key, IndianRupee, Wrench } from 'lucide-react';
 
 export const AdminDashboardPage = () => {
   const [metrics, setMetrics] = useState({
@@ -115,7 +116,7 @@ export const AdminDashboardPage = () => {
                     <td className="px-4 py-3 font-medium text-gray-900">{a.property?.title}</td>
                     <td className="px-4 py-3">{a.tenant?.firstName} {a.tenant?.lastName}</td>
                     <td className="px-4 py-3 text-gray-500">{a.startDate} to {a.endDate}</td>
-                    <td className="px-4 py-3 font-bold">${Number(a.monthlyRent).toLocaleString()}</td>
+                    <td className="px-4 py-3 font-bold">{formatINR(a.monthlyRent)}</td>
                     <td className="px-4 py-3"><Badge status={a.status} /></td>
                   </tr>
                 ))}

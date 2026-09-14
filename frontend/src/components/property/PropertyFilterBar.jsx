@@ -27,33 +27,33 @@ export const PropertyFilterBar = ({ filters, onChange, onReset }) => {
             name="city"
             value={filters.city || ''}
             onChange={onChange}
-            placeholder="e.g. Austin"
+            placeholder="e.g. Madurai"
             className="w-full text-xs px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
           />
         </div>
 
         {/* Min Rent */}
         <div>
-          <label className="block text-xs font-medium text-gray-700 mb-1">Min Rent ($)</label>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Min Rent (₹)</label>
           <input
             type="number"
             name="minRent"
             value={filters.minRent || ''}
             onChange={onChange}
-            placeholder="Min"
+            placeholder="Min ₹"
             className="w-full text-xs px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
           />
         </div>
 
         {/* Max Rent */}
         <div>
-          <label className="block text-xs font-medium text-gray-700 mb-1">Max Rent ($)</label>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Max Rent (₹)</label>
           <input
             type="number"
             name="maxRent"
             value={filters.maxRent || ''}
             onChange={onChange}
-            placeholder="Max"
+            placeholder="Max ₹"
             className="w-full text-xs px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
           />
         </div>

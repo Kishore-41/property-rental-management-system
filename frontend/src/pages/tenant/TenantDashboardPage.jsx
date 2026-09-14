@@ -6,6 +6,7 @@ import { Badge } from '../../components/common/Badge';
 import { PaymentModal } from '../../components/payment/PaymentModal';
 import { CreateTicketModal } from '../../components/maintenance/CreateTicketModal';
 import { useToast } from '../../hooks/useToast';
+import { formatINR } from '../../utils/format';
 import { Key, FileText, Wrench, CreditCard, PlusCircle, CheckCircle, Clock } from 'lucide-react';
 
 export const TenantDashboardPage = () => {
@@ -154,7 +155,7 @@ export const TenantDashboardPage = () => {
                         Lease Period: {agreement.startDate} to {agreement.endDate}
                       </div>
                       <div className="text-xs font-semibold text-blue-600 mt-2">
-                        Monthly Rent: ${Number(agreement.monthlyRent).toLocaleString()} | Security Deposit: ${Number(agreement.securityDeposit).toLocaleString()}
+                        Monthly Rent: {formatINR(agreement.monthlyRent)} | Security Deposit: {formatINR(agreement.securityDeposit)}
                       </div>
                     </div>
 
@@ -313,7 +314,7 @@ export const TenantDashboardPage = () => {
                           <td className="px-4 py-3">{p.agreementNumber}</td>
                           <td className="px-4 py-3">{p.paymentType}</td>
                           <td className="px-4 py-3">{p.paymentMethod.replace(/_/g, ' ')}</td>
-                          <td className="px-4 py-3 font-bold text-gray-900">${Number(p.amount).toLocaleString()}</td>
+                          <td className="px-4 py-3 font-bold text-gray-900">{formatINR(p.amount)}</td>
                           <td className="px-4 py-3"><Badge status={p.status} /></td>
                           <td className="px-4 py-3 text-gray-500">{new Date(p.paidAt || p.createdAt).toLocaleString()}</td>
                         </tr>

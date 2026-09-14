@@ -92,11 +92,14 @@ export const CatalogPage = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Hero Header */}
       <div className="text-center mb-8">
+        <div className="inline-flex items-center space-x-2 px-3 py-1 bg-amber-50 text-amber-800 rounded-full text-xs font-semibold mb-3 border border-amber-200">
+          <span>✨ 100% Broker-Free Verified Homes</span>
+        </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
-          Find Your Next Verified Rental
+          Explore Verified Rentals in <span className="text-blue-600">Madurai</span>
         </h1>
         <p className="mt-2 text-sm text-gray-600 max-w-2xl mx-auto">
-          Explore curated residential properties across prime locations with instant digital leasing and transparent rates.
+          Discover hand-picked 1 BHK, 2 BHK, 3 BHK apartments and independent houses across KK Nagar, Anna Nagar, SS Colony, and prime localities.
         </p>
       </div>
 

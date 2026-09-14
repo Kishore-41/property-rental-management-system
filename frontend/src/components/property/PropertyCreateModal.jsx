@@ -111,7 +111,7 @@ export const PropertyCreateModal = ({ isOpen, onClose, onSuccess }) => {
               required
               value={formData.city}
               onChange={handleChange}
-              placeholder="e.g. Austin"
+              placeholder="e.g. Madurai"
               className="w-full text-xs px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
             />
           </div>
@@ -124,7 +124,7 @@ export const PropertyCreateModal = ({ isOpen, onClose, onSuccess }) => {
               required
               value={formData.state}
               onChange={handleChange}
-              placeholder="e.g. TX"
+              placeholder="e.g. Tamil Nadu"
               className="w-full text-xs px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
             />
           </div>
@@ -137,7 +137,7 @@ export const PropertyCreateModal = ({ isOpen, onClose, onSuccess }) => {
               required
               value={formData.postalCode}
               onChange={handleChange}
-              placeholder="e.g. 78701"
+              placeholder="e.g. 625020"
               className="w-full text-xs px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
             />
           </div>
@@ -145,29 +145,31 @@ export const PropertyCreateModal = ({ isOpen, onClose, onSuccess }) => {
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">Monthly Rent ($) *</label>
+            <label className="block text-xs font-semibold text-gray-700 mb-1">Monthly Rent (₹) *</label>
             <input
               type="number"
               name="monthlyRent"
               required
               min="1"
-              step="0.01"
+              step="1"
               value={formData.monthlyRent}
               onChange={handleChange}
+              placeholder="e.g. 18000"
               className="w-full text-xs px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">Security Deposit ($) *</label>
+            <label className="block text-xs font-semibold text-gray-700 mb-1">Security Deposit (₹) *</label>
             <input
               type="number"
               name="securityDeposit"
               required
               min="0"
-              step="0.01"
+              step="1"
               value={formData.securityDeposit}
               onChange={handleChange}
+              placeholder="e.g. 60000"
               className="w-full text-xs px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
             />
           </div>

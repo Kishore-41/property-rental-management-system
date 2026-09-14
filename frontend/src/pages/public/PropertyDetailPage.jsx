@@ -5,7 +5,8 @@ import { Badge } from '../../components/common/Badge';
 import { RentalApplicationModal } from '../../components/rental/RentalApplicationModal';
 import { useAuth } from '../../hooks/useAuth';
 import { useToast } from '../../hooks/useToast';
-import { ArrowLeft, Bed, Bath, Home, MapPin, User, Calendar, ShieldCheck } from 'lucide-react';
+import { formatINR, getPropertyImage } from '../../utils/format';
+import { ArrowLeft, Bed, Bath, Home, MapPin, User, Calendar, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export const PropertyDetailPage = () => {
   const { id } = useParams();
@@ -73,19 +74,34 @@ export const PropertyDetailPage = () => {
       </Link>
 
       <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
-        {/* Banner */}
-        <div className="h-64 bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-800 p-8 flex flex-col justify-between text-white">
-          <div className="flex justify-between items-start">
-            <Badge status={property.status} />
-            <span className="bg-black bg-opacity-40 backdrop-blur-sm text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
-              {property.propertyType}
+        {/* Real Estate Hero Image Banner */}
+        <div className="relative h-72 sm:h-96 w-full overflow-hidden bg-gray-900">
+          <img
+            src={getPropertyImage(property.id, property.propertyType)}
+            alt={property.title}
+            className="w-full h-full object-cover brightness-90"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+          
+          {/* Top badges */}
+          <div className="absolute top-5 left-5 right-5 flex justify-between items-start">
+            <div className="flex items-center space-x-2">
+              <span className="inline-flex items-center space-x-1 px-3 py-1 bg-blue-600/90 backdrop-blur-md text-white rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" />
+                <span>RentPulse Verified</span>
+              </span>
+              <Badge status={property.status} />
+            </div>
+            <span className="bg-black/60 backdrop-blur-md text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider border border-white/20">
+              {property.bedrooms} BHK {property.propertyType}
             </span>
           </div>
 
-          <div>
+          {/* Bottom Title & Address overlay */}
+          <div className="absolute bottom-6 left-6 right-6 text-white">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{property.title}</h1>
-            <div className="flex items-center space-x-1 text-blue-200 text-xs mt-1">
-              <MapPin className="h-3.5 w-3.5" />
+            <div className="flex items-center space-x-1 text-gray-200 text-xs sm:text-sm mt-1.5 font-medium">
+              <MapPin className="h-4 w-4 text-rose-400 flex-shrink-0" />
               <span>{property.addressLine1}, {property.city}, {property.state} {property.postalCode}</span>
             </div>
           </div>
@@ -104,23 +120,23 @@ export const PropertyDetailPage = () => {
             <div className="pt-6 border-t border-gray-100">
               <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-4">Property Amenities</h3>
               <div className="grid grid-cols-3 gap-4">
-                <div className="bg-gray-50 rounded-xl p-4 flex items-center space-x-3">
+                <div className="bg-blue-50/50 border border-blue-100 rounded-xl p-4 flex items-center space-x-3">
                   <Bed className="h-6 w-6 text-blue-600" />
                   <div>
                     <div className="text-xs text-gray-500 font-medium">Bedrooms</div>
-                    <div className="text-sm font-bold text-gray-900">{property.bedrooms}</div>
+                    <div className="text-sm font-bold text-gray-900">{property.bedrooms} BHK</div>
                   </div>
                 </div>
 
-                <div className="bg-gray-50 rounded-xl p-4 flex items-center space-x-3">
+                <div className="bg-blue-50/50 border border-blue-100 rounded-xl p-4 flex items-center space-x-3">
                   <Bath className="h-6 w-6 text-blue-600" />
                   <div>
                     <div className="text-xs text-gray-500 font-medium">Bathrooms</div>
-                    <div className="text-sm font-bold text-gray-900">{property.bathrooms}</div>
+                    <div className="text-sm font-bold text-gray-900">{property.bathrooms} Baths</div>
                   </div>
                 </div>
 
-                <div className="bg-gray-50 rounded-xl p-4 flex items-center space-x-3">
+                <div className="bg-blue-50/50 border border-blue-100 rounded-xl p-4 flex items-center space-x-3">
                   <Home className="h-6 w-6 text-blue-600" />
                   <div>
                     <div className="text-xs text-gray-500 font-medium">Type</div>
@@ -132,14 +148,18 @@ export const PropertyDetailPage = () => {
 
             {property.owner && (
               <div className="pt-6 border-t border-gray-100">
-                <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-3">Listed by Owner</h3>
-                <div className="flex items-center space-x-3 bg-blue-50 rounded-xl p-4 border border-blue-100">
-                  <div className="h-10 w-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">
+                <h3 className="text-sm font-bold text-gray-900 uppercase tracking-wider mb-3">Listed by Verified Owner</h3>
+                <div className="flex items-center space-x-3 bg-emerald-50/60 rounded-xl p-4 border border-emerald-100">
+                  <div className="h-10 w-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
                     {property.owner.firstName[0]}
                   </div>
                   <div>
                     <div className="text-sm font-bold text-gray-900">{property.owner.firstName} {property.owner.lastName}</div>
-                    <div className="text-xs text-gray-500">{property.owner.email}</div>
+                    <div className="text-xs text-emerald-700 font-medium flex items-center space-x-1">
+                      <span>Verified Property Owner</span>
+                      <span>•</span>
+                      <span>{property.owner.email}</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -150,21 +170,25 @@ export const PropertyDetailPage = () => {
           <div className="md:col-span-1">
             <div className="bg-gray-50 rounded-xl p-6 border border-gray-200 sticky top-24 space-y-5">
               <div>
-                <span className="text-xs text-gray-500 uppercase tracking-wider">Monthly Rate</span>
+                <span className="text-xs text-gray-500 uppercase tracking-wider">Monthly Rent</span>
                 <div className="text-3xl font-extrabold text-gray-900 mt-0.5">
-                  ${Number(property.monthlyRent).toLocaleString()}
-                  <span className="text-xs font-normal text-gray-500"> / mo</span>
+                  {formatINR(property.monthlyRent)}
+                  <span className="text-xs font-normal text-gray-500"> / month</span>
                 </div>
               </div>
 
               <div className="space-y-2 py-3 border-y border-gray-200 text-xs">
                 <div className="flex justify-between text-gray-600">
                   <span>Security Deposit:</span>
-                  <span className="font-semibold text-gray-900">${Number(property.securityDeposit).toLocaleString()}</span>
+                  <span className="font-semibold text-gray-900">{formatINR(property.securityDeposit)}</span>
                 </div>
                 <div className="flex justify-between text-gray-600">
                   <span>Status:</span>
                   <Badge status={property.status} />
+                </div>
+                <div className="flex justify-between text-gray-600">
+                  <span>Brokerage:</span>
+                  <span className="font-bold text-emerald-600">Zero Brokerage (₹0)</span>
                 </div>
               </div>
 
@@ -173,7 +197,7 @@ export const PropertyDetailPage = () => {
                   onClick={handleApply}
                   className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-bold transition-colors shadow-sm"
                 >
-                  Submit Application
+                  Apply for Lease
                 </button>
               ) : (
                 <div className="text-center py-2 text-xs font-medium text-gray-500 bg-gray-200 rounded-lg">
@@ -183,7 +207,7 @@ export const PropertyDetailPage = () => {
 
               <div className="flex items-center space-x-2 text-[11px] text-gray-500 justify-center">
                 <ShieldCheck className="h-4 w-4 text-emerald-600 flex-shrink-0" />
-                <span>Verified lease agreements & automated payment processing</span>
+                <span>Legally binding e-Agreement & automated UPI rent</span>
               </div>
             </div>
           </div>

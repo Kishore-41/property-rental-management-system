@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Modal } from '../common/Modal';
 import { rentalService } from '../../services/rentalService';
 import { useToast } from '../../hooks/useToast';
+import { formatINR } from '../../utils/format';
 
 export const RentalApplicationModal = ({ isOpen, onClose, property, onSuccess }) => {
   const { addToast } = useToast();
@@ -51,7 +52,7 @@ export const RentalApplicationModal = ({ isOpen, onClose, property, onSuccess })
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="bg-blue-50 border border-blue-100 rounded-lg p-3 text-xs text-blue-800">
           <div className="font-semibold">{property.title}</div>
-          <div>Monthly Rent: ${Number(property.monthlyRent).toLocaleString()} | Security Deposit: ${Number(property.securityDeposit).toLocaleString()}</div>
+          <div>Monthly Rent: {formatINR(property.monthlyRent)} | Security Deposit: {formatINR(property.securityDeposit)}</div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
