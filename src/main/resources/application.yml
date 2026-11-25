@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: ${PORT:10000}
   servlet:
     context-path: /api/v1
 
@@ -29,7 +29,7 @@ spring:
     open-in-view: false           # Eliminate OSIV anti-pattern
     show-sql: false
     hibernate:
-      ddl-auto: validate           # Strict schema validation against DDL
+      ddl-auto: update             # Automatic table sync for cloud database startup
       naming:
         physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
         implicit-strategy: org.springframework.boot.orm.jpa.hibernate.SpringImplicitNamingStrategy
@@ -49,7 +49,7 @@ application:
   security:
     jwt:
       # Cryptographically secure 256-bit secret key (Base64 encoded)
-      secret-key: ${JWT_SECRET_KEY:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+      secret-key: ${JWT_SECRET:${JWT_SECRET_KEY:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}}
       expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24 hours
     cors:
       allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
@@ -61,5 +61,5 @@ application:
 logging:
   level:
     root: INFO
-    com.rental: DEBUG
-    org.springframework.security: DEBUG
+    com.rental: INFO
+    org.springframework.security: INFO

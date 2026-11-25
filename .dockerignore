@@ -1,0 +1,11 @@
+target/
+.git/
+.gitignore
+.idea/
+*.iml
+.mvn/
+frontend/
+node_modules/
+dist/
+*.log
+.DS_Store

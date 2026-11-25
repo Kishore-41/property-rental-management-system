@@ -1,7 +1,11 @@
 import axios from 'axios';
 
+// Support production Vercel deployment with dynamic backend API URL
+const rawBaseUrl = import.meta.env.VITE_API_URL || '';
+const cleanBaseUrl = rawBaseUrl.endsWith('/') ? rawBaseUrl.slice(0, -1) : rawBaseUrl;
+
 const api = axios.create({
-  baseURL: '/api/v1',
+  baseURL: `${cleanBaseUrl}/api/v1`,
   headers: {
     'Content-Type': 'application/json',
   },
