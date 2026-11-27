@@ -19,18 +19,32 @@ export const AdminDashboardPage = () => {
   useEffect(() => {
     const fetchAdminData = async () => {
       try {
-        const [props, agrs, tickets] = await Promise.all([
+        const [propsRes, agrsRes, ticketsRes] = await Promise.allSettled([
           propertyService.searchProperties({ size: 1 }),
           rentalService.getMyAgreements(),
           maintenanceService.getMyTickets({ size: 50 }),
         ]);
 
+        const props = propsRes.status === 'fulfilled' ? propsRes.value : { totalElements: 0 };
+        const agrs = agrsRes.status === 'fulfilled' ? agrsRes.value : [];
+        const tickets = ticketsRes.status === 'fulfilled' ? ticketsRes.value : { content: [] };
+
+        if (propsRes.status === 'rejected') {
+          console.warn('Failed to load property count for admin:', propsRes.reason);
+        }
+        if (agrsRes.status === 'rejected') {
+          console.warn('Failed to load agreements for admin:', agrsRes.reason);
+        }
+        if (ticketsRes.status === 'rejected') {
+          console.warn('Failed to load tickets for admin:', ticketsRes.reason);
+        }
+
         setMetrics({
           totalProperties: props.totalElements || 0,
-          activeAgreements: agrs.filter((a) => a.status === 'ACTIVE').length,
+          activeAgreements: Array.isArray(agrs) ? agrs.filter((a) => a.status === 'ACTIVE').length : 0,
           openTickets: tickets.content?.filter((t) => t.status !== 'CLOSED').length || 0,
         });
-        setAgreements(agrs || []);
+        setAgreements(Array.isArray(agrs) ? agrs : []);
       } catch (err) {
         console.error('Failed to load admin metrics:', err);
       } finally {

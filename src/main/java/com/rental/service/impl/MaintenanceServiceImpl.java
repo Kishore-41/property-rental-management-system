@@ -74,6 +74,14 @@ public class MaintenanceServiceImpl implements MaintenanceService {
 
     @Override
     @Transactional(readOnly = true)
+    public PagedResponse<MaintenanceTicketResponseDto> getAllTickets(int page, int size) {
+        Pageable pageable = PageRequest.of(Math.max(0, page), Math.min(size <= 0 ? DEFAULT_PAGE_SIZE : size, MAX_PAGE_SIZE));
+        Page<MaintenanceTicket> ticketPage = maintenanceTicketRepository.findAll(pageable);
+        return PagedResponse.of(ticketPage.map(maintenanceMapper::toResponse));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public PagedResponse<MaintenanceTicketResponseDto> getMyTickets(String tenantEmail, int page, int size) {
         User tenant = userRepository.findByEmail(tenantEmail)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + tenantEmail));

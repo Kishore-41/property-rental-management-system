@@ -32,15 +32,17 @@ public class MaintenanceController {
     }
 
     @GetMapping("/my-tickets")
-    @PreAuthorize("hasRole('TENANT')")
+    @PreAuthorize("hasAnyRole('TENANT', 'ADMIN')")
     public ResponseEntity<PagedResponse<MaintenanceTicketResponseDto>> getMyTickets(
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size
     ) {
-        PagedResponse<MaintenanceTicketResponseDto> response = maintenanceService.getMyTickets(
-                userDetails.getUsername(), page, size
-        );
+        boolean isAdmin = userDetails.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+        PagedResponse<MaintenanceTicketResponseDto> response = isAdmin
+                ? maintenanceService.getAllTickets(page, size)
+                : maintenanceService.getMyTickets(userDetails.getUsername(), page, size);
         return ResponseEntity.ok(response);
     }
 

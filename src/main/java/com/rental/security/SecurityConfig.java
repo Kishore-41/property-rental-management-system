@@ -77,7 +77,11 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PUT, "/properties/**", "/api/v1/properties/**").hasAnyRole("OWNER", "ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/properties/**", "/api/v1/properties/**").hasAnyRole("OWNER", "ADMIN")
                         // Role-based restrictions on Rental Requests
-                        .requestMatchers(HttpMethod.POST, "/rental-requests/**", "/api/v1/rental-requests/**").hasRole("TENANT")
+                        .requestMatchers(HttpMethod.POST, "/rental-requests/*/approve", "/api/v1/rental-requests/*/approve").hasAnyRole("OWNER", "ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/rental-requests/*/reject", "/api/v1/rental-requests/*/reject").hasAnyRole("OWNER", "ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/rental-requests/*/cancel", "/api/v1/rental-requests/*/cancel").hasRole("TENANT")
+                        .requestMatchers(HttpMethod.POST, "/rental-requests", "/api/v1/rental-requests").hasRole("TENANT")
+                        .requestMatchers(HttpMethod.POST, "/rental-requests/**", "/api/v1/rental-requests/**").hasAnyRole("TENANT", "OWNER", "ADMIN")
                         // Admin-only endpoints
                         .requestMatchers("/admin/**", "/api/v1/admin/**").hasRole("ADMIN")
                         // All other endpoints require authenticated context

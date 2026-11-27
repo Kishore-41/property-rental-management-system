@@ -9,6 +9,8 @@ public interface MaintenanceService {
 
     MaintenanceTicketResponseDto createTicket(MaintenanceTicketCreateDto dto, String tenantEmail);
 
+    PagedResponse<MaintenanceTicketResponseDto> getAllTickets(int page, int size);
+
     PagedResponse<MaintenanceTicketResponseDto> getMyTickets(String tenantEmail, int page, int size);
 
     PagedResponse<MaintenanceTicketResponseDto> getTicketsForProperty(Long propertyId, String userEmail, boolean isAdmin, int page, int size);
