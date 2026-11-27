@@ -1,11 +1,19 @@
 import axios from 'axios';
 
-// Support production Vercel deployment with dynamic backend API URL
-const rawBaseUrl = import.meta.env.VITE_API_URL || '';
-const cleanBaseUrl = rawBaseUrl.endsWith('/') ? rawBaseUrl.slice(0, -1) : rawBaseUrl;
+// Resolve backend URL: supports both formats (with or without /api/v1), and falls back to production Render backend
+const RENDER_PROD_API = 'https://property-rental-management-system-tffa.onrender.com/api/v1';
+
+const getBaseUrl = () => {
+  const envUrl = import.meta.env.VITE_API_URL;
+  if (!envUrl || envUrl.trim() === '') {
+    return RENDER_PROD_API;
+  }
+  const cleanUrl = envUrl.trim().replace(/\/+$/, '');
+  return cleanUrl.endsWith('/api/v1') ? cleanUrl : `${cleanUrl}/api/v1`;
+};
 
 const api = axios.create({
-  baseURL: `${cleanBaseUrl}/api/v1`,
+  baseURL: getBaseUrl(),
   headers: {
     'Content-Type': 'application/json',
   },
